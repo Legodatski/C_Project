@@ -5,7 +5,15 @@
 
 #include "verification.h"
 
-int student_main(char *questions[], char *answers[], int correct[], int count){
+int *score = NULL;
+int sc_count;
+
+void student_init(){
+    score = malloc(sizeof(int));
+    sc_count = 1;
+}
+
+void student_main(char *questions[], char *answers[], int correct[], int count){
     int mode;
     printf("You are now in Student Mode.\n");
 
@@ -20,11 +28,10 @@ int student_main(char *questions[], char *answers[], int correct[], int count){
 
         switch (mode){
             case 1:
-                printf("Taking Quiz...\n"); 
-                return take_quiz(questions, answers, correct, count);
+                take_quiz(questions, answers, correct, count);
+                break;
             case 2:
-                printf("Viewing Results...\n");
-                // Results function here
+                view_results();
                 break;
             case 0:
                 printf("Returning to Main Menu...\n\n");
@@ -34,9 +41,11 @@ int student_main(char *questions[], char *answers[], int correct[], int count){
 }
 
 int take_quiz(char *questions[], char *answers[], int correct[], int count){
+    
+    printf("Taking Quiz...\n"); 
     srand(time(NULL));
     int answer=0;
-    int score=0;
+    int current_score=0;
 
     int order[count];
 
@@ -62,12 +71,35 @@ int take_quiz(char *questions[], char *answers[], int correct[], int count){
 
         if (answer == correct[i]){
             printf("Correct answer\n");
-            score++;
+            current_score++;
         } 
         else {
             printf("Incorrect answer\n");
         }
     }
-    printf("Your score is: %d\n", score);
-    return score;
+    printf("Your score is: %d\n", current_score);
+    
+    score = realloc(score, (sc_count + 1) * sizeof(int));
+    score[sc_count - 1] = current_score;
+    sc_count++;
+
+    return current_score;
+}
+
+void view_results(){
+    
+    printf("Results:\n");
+
+    if (sc_count == 1 || score == NULL) {
+        printf("No results yet.\n");
+        return;
+    }
+
+    int sc_sum = 0;
+    for(int i = 0; i < sc_count - 1; i++){
+        printf("Quiz %d: %d\n", i + 1, score[i]);
+        sc_sum += score[i];
+    }
+    printf("Average Score: %.2f\n", (float)sc_sum / (sc_count - 1));
+
 }

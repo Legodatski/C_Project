@@ -7,22 +7,17 @@
 #include "quiz.h"
 #include "teacher.h"
 
-static int score = 0;
-
-int studentMode()
-{
-    score = student_main(questions, answers, correct, count);   
-    return 0;
-}
-
 int main()
 {
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
     setlocale(LC_ALL, ".UTF8");
 
+    student_init();
     quiz_init();
+
     int mode;
+    
     do {
         printf("1. Student Mode\n");
         printf("2. Teacher Mode\n");
@@ -34,7 +29,7 @@ int main()
 
         switch (mode){
             case 1:
-                studentMode();
+                student_main(questions, answers, correct, count);
             case 2:
                 teacher_main();
             case 0:
