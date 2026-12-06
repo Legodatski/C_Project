@@ -31,10 +31,12 @@ int quiz_init(void){
 
     int default_correct[] = {1, 4, 1, 3, 4};
 
+    // Allocate memory for the questions, answers, and correct arrays
     questions = malloc(count * sizeof(char *));
     answers = malloc(count * sizeof(char *));
     correct = malloc(count * sizeof(int));
 
+    // Fill the arrays with default values
     for (int i = 0; i < count; i++) {
         questions[i] = default_questions[i];
         answers[i] = default_answers[i];
@@ -49,6 +51,7 @@ int quiz_add(char *question_input, char *answer, int correct_option){
         return -1;
     }
 
+    // Add memory for the new question, answer, and correct option
     questions = realloc(questions, (count + 1) * sizeof(char *));
     answers = realloc(answers, (count + 1) * sizeof(char *));
     correct = realloc(correct, (count + 1) * sizeof(int));
@@ -60,4 +63,14 @@ int quiz_add(char *question_input, char *answer, int correct_option){
     count++;
 
     return 0;
+}
+
+void quiz_free_memory() {
+    for (int i = 0; i < count; i++) {
+        free(questions[i]);
+        free(answers[i]);
+    }
+    free(questions);
+    free(answers);
+    free(correct);
 }

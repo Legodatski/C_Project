@@ -37,6 +37,8 @@
 | 0.4.0   | 2026-12-05 | Michal Cwenar      | Added Student class                                   |
 | 0.4.1   | 2026-12-05 | Ivo Nedev          | Added Documentation and Input verification            |
 | 0.5.0   | 2026-12-05 | Vladislav Protassov| Added Teacher Mode                                    |
+| 0.5.1   | 2026-12-06 | Ivo Nedev          | Fixed Bugs and Small Changes                          |
+
 
 ## 👤 Author & Course
 

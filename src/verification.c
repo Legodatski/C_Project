@@ -6,9 +6,15 @@
 int read_int() {
     char input[256];
     
-    scanf("%[^\n]%*c", input);
+    scanf("%255[^\n]", input);
+    getchar();
 
-    if (isdigit(input[0])) {
+    if(input[0] == '\0') {
+        printf("No input provided!\n");
+        return -1;
+    }
+
+    if (isdigit(input[0]) && strlen(input) == 1) {
         return input[0] - '0'; // Convert char digit to int
     }
 

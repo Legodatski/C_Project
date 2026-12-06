@@ -9,6 +9,7 @@ int *score = NULL;
 int sc_count;
 
 void student_init(){
+    // Initialize the score array and score count
     score = malloc(sizeof(int));
     sc_count = 1;
 }
@@ -18,6 +19,7 @@ void student_main(char *questions[], char *answers[], int correct[], int count){
     printf("You are now in Student Mode.\n");
 
     do{
+        // Student menu
         printf("Student Mode:\n");
         printf("1. Take Quiz\n");
         printf("2. View Results\n");
@@ -36,17 +38,28 @@ void student_main(char *questions[], char *answers[], int correct[], int count){
             case 0:
                 printf("Returning to Main Menu...\n\n");
                 break;
+            case -1:
+                // Handle not a digit input
+                break;
+            default:
+                // Handle input outside the range of menu options
+                printf("Invalid option. Please try again.\n");
+                break;
         }
+
+        printf("\n");
     }while(mode != 0);
 }
 
 int take_quiz(char *questions[], char *answers[], int correct[], int count){
     
     printf("Taking Quiz...\n"); 
+    // Seed the random number generator
     srand(time(NULL));
     int answer=0;
     int current_score=0;
 
+    // Questions in a random order
     int order[count];
 
     for(int j = 0; j < count; j++){
@@ -61,6 +74,7 @@ int take_quiz(char *questions[], char *answers[], int correct[], int count){
         order[r]=temp;
     }
 
+    //Display questions and answers
     for(int q = 0; q < 5; q++){
 
         int i=order[q];
@@ -86,8 +100,7 @@ int take_quiz(char *questions[], char *answers[], int correct[], int count){
     return current_score;
 }
 
-void view_results(){
-    
+void view_results(){    
     printf("Results:\n");
 
     if (sc_count == 1 || score == NULL) {
@@ -102,4 +115,10 @@ void view_results(){
     }
     printf("Average Score: %.2f\n", (float)sc_sum / (sc_count - 1));
 
+}
+
+void free_student_memory() {
+    if (score != NULL) {
+        free(score);
+    }
 }

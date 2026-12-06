@@ -36,6 +36,7 @@ void add_question(){
 }
 
 int teacher_main(){
+   // Teacher menu
    int selection;
    while(1) {
       printf("Teacher Mode.\n");
@@ -54,9 +55,17 @@ int teacher_main(){
             viewQuestions();
             break;
          case 0:
-            printf("Returning to Main Menu...\n\n");
+            printf("Returning to Main Menu...\n");
             return 0;
+         case -1:
+            // Handle not a digit input
+            break;
+         default:
+            // Handle input outside the range of menu options
+            printf("Invalid option. Please try again.\n");
+            break;
       }
+
       printf("\n");
    }
 }
