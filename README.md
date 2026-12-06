@@ -38,6 +38,7 @@
 | 0.4.1   | 2026-12-05 | Ivo Nedev          | Added Documentation and Input verification            |
 | 0.5.0   | 2026-12-05 | Vladislav Protassov| Added Teacher Mode                                    |
 | 0.5.1   | 2026-12-06 | Ivo Nedev          | Fixed Bugs and Small Changes                          |
+| 1.0.0   | 2026-12-06 | Alexandru Cosma, Michal Cwenar, Ivo Nedev, Vlad Protassov, Levente Vaczi          | Final Release                          |
 
 
 ## 👤 Author & Course
