@@ -78,10 +78,17 @@ int take_quiz(char *questions[], char *answers[], int correct[], int count){
     for(int q = 0; q < 5; q++){
 
         int i=order[q];
-        printf("%s\n", questions[i]);
-        printf("%s\n", answers[i]);
-        printf("Select the correct answer\n");
-        answer = read_int();
+
+        while(1){
+            printf("%s\n", questions[i]);
+            printf("%s\n", answers[i]);
+            printf("Select the correct answer\n");
+            answer=read_int();
+            if(answer >= 1 && answer <= 4){
+                break;
+            }
+            printf("Invalid input. Please enter a number between 1 and 4.\n");
+        }
 
         if (answer == correct[i]){
             printf("Correct answer\n");

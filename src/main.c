@@ -37,7 +37,7 @@ int main()
                 break;
             case 0:
                 printf("Exiting program\n");
-                student_free_memory();
+                free_student_memory();
                 quiz_free_memory();
                 break;
             case -1:
